@@ -1,25 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from 'react';
 
-function App() {
+const App = () => {
+  const [todos, setTodos] = useState([]);
+  const [input, setInput] = useState('');
+
+  const handleAddTodo = () => {
+    if (input.trim()) {
+      setTodos([...todos, input]);
+      setInput('');
+    }
+  };
+
+  const handleDeleteTodo = (todo) => {
+    setTodos(todos.filter((i) => i !== todo));
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h1>Todo List</h1>
+    <input
+    type="text"
+    value={input}
+    onChange={(e) => setInput(e.target.value)}
+    placeholder="Enter a new task"
+    />
+    <button onClick={handleAddTodo}>Add Todo</button>
+    <ul>
+      {todos.map((todo, i) => (
+        <li key={i}>
+          {todo}
+          <button onClick={() => handleDeleteTodo(todo)}>Delete</button>
+        </li>
+      ))}
+    </ul>
     </div>
-  );
+  )
 }
 
 export default App;
